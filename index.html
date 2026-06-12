@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekadasi — O Jejum Milenar de Cura e Elevação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+/* ════════════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════════════ */
+:root {
+  --deep-cosmic: #0B0F19;
+  --surface:     #161F30;
+  --pure-bone:   #F8FAFC;
+  --vedic-gold:  #DFBA73;
+  --sage-green:  #4E6E58;
+  --bordeaux:    #8B2635;   /* accent for light sections */
+  --light-bg:    #F6F1EA;   /* warm off-white */
+  --light-surface: #FFFFFF;
+  --gold-glow:   rgba(223,186,115,.25);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--deep-cosmic);color:var(--pure-bone);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:1.0625rem;line-height:1.75;overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Cinzel',serif;}
+
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px;}
+.ti{line-height:1;-webkit-font-smoothing:antialiased;}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--deep-cosmic);}
+::-webkit-scrollbar-thumb{background:rgba(223,186,115,.3);border-radius:3px;}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ════════════════════════════════════════════════
+   HERO — background image + overlay
+════════════════════════════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;padding:64px 24px;
+  background:url('img/hero-ekadassi.jpeg') center/cover no-repeat;
+  background-color:var(--deep-cosmic); /* fallback if image missing */
+}
+/* dark gradient overlay — keeps text legible over any photo */
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    160deg,
+    rgba(11,15,25,.88) 0%,
+    rgba(11,15,25,.60) 45%,
+    rgba(11,15,25,.82) 100%
+  );
+  z-index:0;
+}
+.moon-ring{
+  position:absolute;top:6%;left:50%;transform:translateX(-50%);
+  width:480px;height:480px;border-radius:50%;
+  border:1px solid rgba(223,186,115,.1);
+  box-shadow:0 0 80px 8px rgba(223,186,115,.06) inset;
+  pointer-events:none;z-index:0;
+}
+.moon-ring::after{content:'';position:absolute;inset:32px;border-radius:50%;border:1px solid rgba(223,186,115,.06);}
+.hero-content{position:relative;z-index:1;max-width:780px;}
+.hero-icon{color:var(--vedic-gold);margin:0 auto 32px;display:flex;justify-content:center;font-size:72px;}
+.hero h1{
+  font-size:clamp(2rem,5vw,3.5rem);color:var(--vedic-gold);line-height:1.2;margin-bottom:24px;
+  text-shadow:0 2px 32px rgba(11,15,25,.8),0 0 48px rgba(223,186,115,.3);
+}
+.hero p{
+  font-size:clamp(1rem,1.8vw,1.15rem);color:var(--pure-bone);opacity:.9;
+  max-width:580px;margin:0 auto 40px;font-weight:300;line-height:1.85;
+  text-shadow:0 1px 12px rgba(11,15,25,.7);
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;padding:16px 32px;
+  background:var(--vedic-gold);color:var(--deep-cosmic);
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;
+  border:none;border-radius:4px;cursor:pointer;text-decoration:none;
+  transition:all .3s ease-in-out;
+}
+.btn-primary .ti{font-size:18px;}
+.btn-primary:hover{background:#e8c98a;box-shadow:0 0 28px 6px var(--gold-glow);transform:translateY(-2px);}
+
+/* ════════════════════════════════════════════════
+   SECTION BASE
+════════════════════════════════════════════════ */
+.sec{padding:96px 0;}
+.sec-title{font-size:clamp(1.4rem,3vw,2.2rem);color:var(--vedic-gold);text-align:center;margin-bottom:12px;}
+.sec-sub{text-align:center;color:var(--pure-bone);opacity:.55;max-width:480px;margin:0 auto 56px;font-size:1rem;}
+
+/* ════════════════════════════════════════════════
+   LIGHT SECTION THEME  (zebra / stripe alternation)
+   Sections: Practice, Countdown, Recipes
+════════════════════════════════════════════════ */
+.sec-light{
+  background:var(--light-bg);
+  color:var(--deep-cosmic);
+}
+/* Section headings inside light */
+.sec-light .sec-title{color:var(--bordeaux);}
+.sec-light .sec-sub{color:var(--deep-cosmic);opacity:.5;}
+
+/* Bento cards — light version */
+.sec-light .bento-card{
+  background:var(--light-surface);
+  border-color:rgba(11,15,25,.09);
+}
+.sec-light .bento-card::after{
+  background:linear-gradient(90deg,transparent,var(--bordeaux),transparent);
+}
+.sec-light .bento-card:hover:not(.is-expanded){
+  border-color:rgba(139,38,53,.28);
+}
+.sec-light .bento-card h3{color:var(--bordeaux);}
+.sec-light .bento-teaser{color:var(--deep-cosmic);opacity:.68;}
+.sec-light .bento-close{
+  background:rgba(139,38,53,.08);border-color:rgba(139,38,53,.22);color:var(--bordeaux);
+}
+.sec-light .bento-close:hover{background:rgba(139,38,53,.2);}
+/* Force expanded card (position:fixed) to stay dark regardless of parent section */
+.sec-light .bento-card.is-expanded{
+  background:var(--surface) !important;
+  border-color:rgba(223,186,115,.4) !important;
+}
+.sec-light .bento-card.is-expanded h3{color:var(--vedic-gold) !important;}
+.sec-light .bento-card.is-expanded .bento-full{color:var(--pure-bone) !important;opacity:.85 !important;}
+.sec-light .bento-card.is-expanded .bento-close{
+  background:rgba(223,186,115,.12) !important;
+  border-color:rgba(223,186,115,.25) !important;
+  color:var(--vedic-gold) !important;
+}
+
+/* Countdown — light version */
+.sec-light.sec-countdown{
+  background:var(--light-bg);
+  border-top:1px solid rgba(11,15,25,.1);
+  border-bottom:1px solid rgba(11,15,25,.1);
+}
+.sec-light .cd-label{color:var(--bordeaux);}
+.sec-light .cd-date{color:var(--deep-cosmic);}
+.sec-light .cd-num{color:var(--bordeaux);text-shadow:0 0 40px rgba(139,38,53,.18);}
+.sec-light .cd-sep{color:var(--bordeaux);opacity:.4;}
+.sec-light .cd-lbl{color:var(--deep-cosmic);opacity:.45;}
+.sec-light .btn-cal{
+  border-color:var(--bordeaux);color:var(--bordeaux);
+}
+.sec-light .btn-cal:hover{background:rgba(139,38,53,.07);box-shadow:0 0 20px rgba(139,38,53,.15);}
+
+/* Recipe cards — light version */
+.sec-light .recipe-card{
+  background:var(--light-surface);
+  border-color:rgba(11,15,25,.09);
+}
+.sec-light .recipe-card:hover{
+  border-color:rgba(139,38,53,.32);
+  box-shadow:0 16px 40px rgba(0,0,0,.1);
+}
+.sec-light .recipe-tag{color:var(--bordeaux);background:rgba(139,38,53,.08);}
+.sec-light .recipe-card h3{color:var(--deep-cosmic);}
+.sec-light .recipe-card p{color:var(--deep-cosmic);opacity:.55;}
+.sec-light .recipe-view-hint{color:var(--bordeaux);}
+.sec-light .btn-outline{
+  border-color:rgba(139,38,53,.4);color:var(--bordeaux);
+}
+.sec-light .btn-outline:hover{background:rgba(139,38,53,.07);border-color:var(--bordeaux);}
+
+/* ════════════════════════════════════════════════
+   BENTO GRID
+════════════════════════════════════════════════ */
+.bento-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;position:relative;}
+.bento-card{
+  background:var(--surface);border:1px solid rgba(223,186,115,.1);border-radius:12px;
+  padding:32px;cursor:pointer;
+  transition:border-color .3s ease, opacity .35s ease, filter .35s ease;
+  position:relative;overflow:hidden;
+}
+.bento-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--vedic-gold),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.bento-card:hover::after,.bento-card.is-expanded::after{opacity:1;}
+.bento-card:hover:not(.is-expanded){border-color:rgba(223,186,115,.28);transform:translateY(-2px);}
+
+.bc1{grid-column:span 4;} .bc2{grid-column:span 2;}
+.bc3,.bc4,.bc5{grid-column:span 2;}
+@media(max-width:900px){
+  .bento-grid{grid-template-columns:1fr 1fr;}
+  .bc1,.bc2{grid-column:span 2;}
+  .bc3,.bc4,.bc5{grid-column:span 1;}
+}
+@media(max-width:560px){
+  .bento-grid{grid-template-columns:1fr;}
+  .bento-card{grid-column:span 1!important;}
+}
+.bento-card h3{font-family:'Cinzel',serif;font-size:1rem;color:var(--vedic-gold);margin-bottom:14px;line-height:1.45;}
+.bento-teaser{color:var(--pure-bone);opacity:.7;font-size:1rem;line-height:1.8;}
+.bento-full{display:none;color:var(--pure-bone);opacity:.85;font-size:1rem;line-height:1.85;max-height:300px;overflow-y:auto;}
+.bento-close{
+  display:none;position:absolute;top:14px;right:14px;
+  background:rgba(223,186,115,.12);border:1px solid rgba(223,186,115,.25);
+  color:var(--vedic-gold);border-radius:50%;width:32px;height:32px;
+  cursor:pointer;align-items:center;justify-content:center;
+  transition:background .2s;flex-shrink:0;font-size:15px;
+}
+.bento-close:hover{background:rgba(223,186,115,.28);}
+
+/* Siblings fade when a card is expanded */
+.bento-grid.has-expanded .bento-card:not(.is-expanded){
+  opacity:.22;filter:blur(3px);pointer-events:none;
+}
+
+.bento-card.is-expanded{
+  position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:min(680px,90vw);max-height:78vh;
+  z-index:1000;overflow-y:auto;cursor:default;
+  box-shadow:0 32px 80px rgba(0,0,0,.82),0 0 48px rgba(223,186,115,.14);
+  border-color:rgba(223,186,115,.4);
+}
+.bento-affordance{
+  margin-top:16px;font-size:.85rem;font-weight:600;
+  color:var(--pure-bone);opacity:.3;
+  transition:opacity .3s ease, color .3s ease;
+  pointer-events:none;
+}
+.bento-card:hover:not(.is-expanded) .bento-affordance{opacity:1;color:var(--vedic-gold);}
+.bento-card.is-expanded .bento-teaser{display:none;}
+.bento-card.is-expanded .bento-affordance{display:none;}
+.bento-card.is-expanded .bento-full{display:block;}
+.bento-card.is-expanded .bento-close{display:flex;}
+
+/* Overlay behind expanded card */
+.bento-overlay{
+  position:fixed;inset:0;
+  background:rgba(11,15,25,.84);z-index:999;backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .35s ease;
+}
+.bento-overlay.active{opacity:1;pointer-events:auto;}
+
+/* ════════════════════════════════════════════════
+   BENTO — VIEW TRANSITIONS
+════════════════════════════════════════════════ */
+::view-transition-group(active-bento){
+  animation-duration:0.5s;
+  animation-timing-function:cubic-bezier(0.25,1,0.5,1);
+}
+::view-transition-old(active-bento),
+::view-transition-new(active-bento){
+  height:100%;
+  overflow:clip;
+  animation-duration:0.5s;
+  animation-timing-function:cubic-bezier(0.25,1,0.5,1);
+}
+/* Suppress root cross-fade — siblings animate via their own CSS transitions */
+::view-transition-old(root),
+::view-transition-new(root){
+  animation:none;
+  mix-blend-mode:normal;
+}
+
+/* ════════════════════════════════════════════════
+   FASTING LEVELS  (dark section)
+════════════════════════════════════════════════ */
+.sec-dark-alt{background:linear-gradient(180deg,transparent,rgba(78,110,88,.05) 50%,transparent);}
+.fasting-intro{max-width:760px;margin:0 auto 56px;}
+.fasting-intro p{color:var(--pure-bone);opacity:.78;line-height:1.9;font-size:1.05rem;margin-bottom:14px;}
+.fasting-intro em{color:var(--vedic-gold);font-style:normal;font-weight:600;}
+.levels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:64px;}
+@media(max-width:760px){.levels-grid{grid-template-columns:1fr;}}
+.level-card{
+  background:var(--surface);border:1px solid rgba(223,186,115,.1);border-radius:12px;
+  padding:32px 24px;transition:border-color .3s,transform .3s;
+}
+.level-card:hover{border-color:rgba(223,186,115,.3);transform:translateY(-4px);}
+.level-num{font-family:'Cinzel',serif;font-size:2.5rem;color:rgba(223,186,115,.18);line-height:1;margin-bottom:8px;}
+.level-name{font-family:'Cinzel',serif;font-size:.95rem;color:var(--vedic-gold);margin-bottom:14px;}
+.level-desc{color:var(--pure-bone);opacity:.7;font-size:1rem;line-height:1.8;}
+.level-desc em{color:var(--vedic-gold);font-style:italic;}
+/* Food grid */
+.foods-heading{font-family:'Cinzel',serif;font-size:1.2rem;color:var(--vedic-gold);text-align:center;margin-bottom:36px;}
+.food-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:680px){.food-grid{grid-template-columns:repeat(2,1fr);}}
+.food-item{
+  background:var(--surface);border:1px solid rgba(223,186,115,.08);border-radius:8px;
+  padding:22px 12px;text-align:center;transition:border-color .2s,transform .2s;
+}
+.food-item:hover{border-color:rgba(223,186,115,.28);transform:translateY(-4px);}
+.food-item .food-icon{color:var(--vedic-gold);margin-bottom:10px;display:flex;justify-content:center;font-size:28px;}
+.food-item .food-name{
+  display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--pure-bone);opacity:.75;line-height:1.4;
+}
+.food-item .food-name em{
+  display:block;font-style:normal;font-size:.62rem;opacity:.7;
+  text-transform:none;letter-spacing:0;font-weight:500;margin-top:2px;
+}
+
+/* ════════════════════════════════════════════════
+   COUNTDOWN
+════════════════════════════════════════════════ */
+.sec-countdown{
+  padding:96px 0;background:var(--surface);
+  border-top:1px solid rgba(223,186,115,.08);border-bottom:1px solid rgba(223,186,115,.08);
+}
+.cd-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:var(--sage-green);text-align:center;margin-bottom:14px;}
+.cd-date{font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.5vw,1.6rem);color:var(--pure-bone);text-align:center;margin-bottom:48px;opacity:.82;}
+.cd-timer{display:flex;justify-content:center;align-items:flex-start;gap:8px;margin-bottom:48px;flex-wrap:wrap;}
+.cd-unit{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.cd-num{
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(3rem,8vw,5.5rem);font-weight:700;
+  color:var(--vedic-gold);line-height:1;text-shadow:0 0 40px rgba(223,186,115,.35);min-width:2ch;text-align:center;
+}
+.cd-lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--pure-bone);opacity:.45;}
+.cd-sep{font-size:clamp(2.5rem,6vw,4.5rem);color:var(--vedic-gold);opacity:.35;font-weight:300;line-height:1;margin-top:2px;}
+.cd-actions{display:flex;justify-content:center;}
+.btn-cal{
+  display:inline-flex;align-items:center;gap:8px;padding:14px 28px;
+  background:transparent;border:1.5px solid var(--vedic-gold);color:var(--vedic-gold);
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.95rem;
+  border-radius:4px;cursor:pointer;text-decoration:none;transition:all .3s ease;
+}
+.btn-cal .ti{font-size:16px;}
+.btn-cal:hover{background:rgba(223,186,115,.1);box-shadow:0 0 20px rgba(223,186,115,.18);}
+
+/* ════════════════════════════════════════════════
+   CALENDAR  (dark section)
+════════════════════════════════════════════════ */
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;max-width:960px;margin:0 auto;}
+.cal-month{background:var(--surface);border:1px solid rgba(223,186,115,.1);border-radius:12px;overflow:hidden;}
+.cal-month-head{padding:14px 20px;background:rgba(223,186,115,.05);border-bottom:1px solid rgba(223,186,115,.08);}
+.cal-month-head h3{font-family:'Cinzel',serif;font-size:.8rem;color:var(--vedic-gold);text-transform:uppercase;letter-spacing:.14em;}
+.cal-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;border-bottom:1px solid rgba(223,186,115,.04);transition:background .2s;
+}
+.cal-row:last-child{border-bottom:none;}
+.cal-row:hover{background:rgba(223,186,115,.04);}
+.cal-row.is-past{opacity:.38;}
+.cal-row.is-next .cal-datelabel{color:var(--vedic-gold);font-weight:700;}
+.cal-row.is-next{background:rgba(223,186,115,.05);}
+.cal-datelabel{font-size:.925rem;color:var(--pure-bone);font-weight:500;}
+.cal-row-right{display:flex;align-items:center;gap:8px;}
+.cal-badge{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--vedic-gold);background:rgba(223,186,115,.12);padding:2px 8px;border-radius:20px;}
+.cal-add{
+  display:flex;align-items:center;justify-content:center;width:30px;height:30px;
+  background:transparent;border:1px solid rgba(223,186,115,.2);border-radius:6px;
+  color:var(--vedic-gold);cursor:pointer;text-decoration:none;transition:all .2s;flex-shrink:0;font-size:14px;
+}
+.cal-add:hover{background:rgba(223,186,115,.14);border-color:rgba(223,186,115,.5);}
+
+/* ════════════════════════════════════════════════
+   RECIPES
+════════════════════════════════════════════════ */
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-bottom:56px;}
+.recipe-card{
+  background:var(--surface);border:1px solid rgba(223,186,115,.1);border-radius:12px;
+  overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s;cursor:pointer;
+}
+.recipe-card:hover{border-color:rgba(223,186,115,.35);transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.32);}
+.recipe-card:hover .recipe-view-hint{opacity:1;}
+.recipe-card img{width:100%;height:200px;object-fit:cover;}
+.recipe-body{padding:22px;position:relative;}
+.recipe-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.recipe-tag{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--vedic-gold);background:rgba(223,186,115,.1);padding:3px 9px;border-radius:20px;}
+.recipe-card h3{font-family:'Cinzel',serif;font-size:1rem;color:var(--pure-bone);margin-bottom:6px;}
+.recipe-card p{font-size:.9rem;color:var(--pure-bone);opacity:.58;line-height:1.7;}
+.recipe-view-hint{display:flex;align-items:center;gap:5px;margin-top:14px;font-size:.78rem;font-weight:600;color:var(--vedic-gold);opacity:0;transition:opacity .25s;}
+.recipe-view-hint .ti{font-size:13px;}
+.recipe-cta{text-align:center;}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:8px;padding:15px 30px;
+  background:transparent;border:1.5px solid rgba(223,186,115,.4);color:var(--vedic-gold);
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.95rem;
+  border-radius:4px;cursor:pointer;transition:all .3s ease;
+}
+.btn-outline .ti{font-size:18px;}
+.btn-outline:hover{background:rgba(223,186,115,.07);border-color:var(--vedic-gold);}
+
+/* ════════════════════════════════════════════════
+   MODAL BASE
+════════════════════════════════════════════════ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(11,15,25,.92);
+  z-index:2000;backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:24px;
+}
+.modal-overlay.active{display:flex;animation:overlayIn .25s ease forwards;}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+.modal-close-btn{
+  position:absolute;top:16px;right:16px;
+  background:rgba(223,186,115,.1);border:1px solid rgba(223,186,115,.2);
+  color:var(--vedic-gold);border-radius:50%;width:34px;height:34px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;font-size:16px;
+}
+.modal-close-btn:hover{background:rgba(223,186,115,.22);}
+/* Recipe detail */
+.recipe-detail-inner{
+  background:var(--surface);border:1px solid rgba(223,186,115,.2);border-radius:16px;
+  width:100%;max-width:600px;max-height:88vh;overflow-y:auto;position:relative;
+  animation:modalIn .32s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.92) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.recipe-detail-img{width:100%;height:248px;object-fit:cover;border-radius:14px 14px 0 0;display:block;}
+.recipe-detail-body{padding:28px 32px;}
+.recipe-detail-body h2{font-family:'Cinzel',serif;color:var(--pure-bone);font-size:1.25rem;margin-bottom:6px;}
+.recipe-detail-desc{font-size:.95rem;color:var(--pure-bone);opacity:.55;font-style:italic;line-height:1.65;margin-bottom:24px;}
+.recipe-detail-section{margin-bottom:24px;}
+.recipe-detail-section h4{display:flex;align-items:center;gap:7px;font-family:'Cinzel',serif;font-size:.78rem;color:var(--vedic-gold);text-transform:uppercase;letter-spacing:.13em;margin-bottom:14px;}
+.recipe-detail-section h4 .ti{font-size:16px;}
+.ingr-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.ingr-tag{font-size:.78rem;font-weight:600;color:var(--vedic-gold);background:rgba(223,186,115,.1);border:1px solid rgba(223,186,115,.22);padding:4px 12px;border-radius:20px;line-height:1.5;}
+.recipe-detail-section p{font-size:1rem;color:var(--pure-bone);opacity:.72;line-height:1.9;}
+/* Submit modal */
+.modal{
+  background:var(--surface);border:1px solid rgba(223,186,115,.2);border-radius:16px;
+  width:100%;max-width:540px;max-height:90vh;overflow-y:auto;padding:40px;position:relative;
+  animation:modalIn .32s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+.modal h2{font-family:'Cinzel',serif;color:var(--vedic-gold);font-size:1.2rem;margin-bottom:6px;}
+.modal-sub{color:var(--pure-bone);opacity:.55;font-size:.9rem;margin-bottom:28px;line-height:1.6;}
+.form-group{margin-bottom:22px;}
+.form-group label{display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--pure-bone);opacity:.65;margin-bottom:7px;}
+.form-group input[type=text],.form-group textarea{
+  width:100%;background:rgba(11,15,25,.6);border:1px solid rgba(223,186,115,.15);
+  border-radius:8px;padding:12px 14px;color:var(--pure-bone);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;transition:border-color .2s;resize:vertical;
+}
+.form-group input[type=text]:focus,.form-group textarea:focus{outline:none;border-color:rgba(223,186,115,.5);}
+::placeholder{color:rgba(248,250,252,.28);}
+.form-group textarea{min-height:110px;line-height:1.7;}
+.tag-wrap{
+  background:rgba(11,15,25,.6);border:1px solid rgba(223,186,115,.15);border-radius:8px;
+  padding:7px 10px;min-height:48px;display:flex;flex-wrap:wrap;gap:5px;
+  align-items:center;cursor:text;transition:border-color .2s;position:relative;
+}
+.tag-wrap:focus-within{border-color:rgba(223,186,115,.5);}
+.tag-chip{display:inline-flex;align-items:center;gap:3px;background:rgba(223,186,115,.14);border:1px solid rgba(223,186,115,.28);color:var(--vedic-gold);font-size:.75rem;font-weight:700;padding:4px 9px;border-radius:20px;}
+.tag-chip button{background:none;border:none;color:var(--vedic-gold);cursor:pointer;padding:0;display:flex;align-items:center;opacity:.65;transition:opacity .15s;font-size:11px;}
+.tag-chip button:hover{opacity:1;}
+.tag-field{background:transparent;border:none;outline:none;color:var(--pure-bone);font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;flex:1;min-width:130px;}
+.ac-list{position:absolute;top:calc(100% + 2px);left:0;right:0;background:var(--deep-cosmic);border:1px solid rgba(223,186,115,.18);border-radius:8px;z-index:10;max-height:190px;overflow-y:auto;display:none;box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.ac-list.open{display:block;}
+.ac-item{padding:11px 14px;font-size:.925rem;color:var(--pure-bone);cursor:pointer;transition:background .12s;opacity:.82;}
+.ac-item:hover,.ac-item.focused{background:rgba(223,186,115,.1);color:var(--vedic-gold);opacity:1;}
+.form-err{font-size:.78rem;color:#e07878;margin-top:5px;display:none;}
+.form-err.show{display:block;}
+.btn-submit{width:100%;padding:15px;background:var(--vedic-gold);color:var(--deep-cosmic);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;border:none;border-radius:8px;cursor:pointer;transition:background .3s;}
+.btn-submit:hover{background:#e8c98a;}
+
+/* ════════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════════ */
+footer{padding:48px 0;border-top:1px solid rgba(11,15,25,.12);background:var(--deep-cosmic);text-align:center;}
+.footer-brand{font-family:'Cinzel',serif;font-size:1.2rem;color:var(--vedic-gold);opacity:.65;margin-bottom:12px;}
+footer p{font-size:.82rem;color:var(--pure-bone);opacity:.35;}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO (dark + image) ═══════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-overlay"></div>
+  <div class="moon-ring"></div>
+  <div class="hero-content reveal">
+    <div class="hero-icon"><span class="ti ti-moon"></span></div>
+    <h1>Ekadasi: O Jejum Milenar de Cura e Elevação</h1>
+    <p>A prática ayurvédica milenar que purifica o corpo, equilibra as emoções e eleva o caminho espiritual, duas vezes por mês, seguindo o calendário lunar.</p>
+    <a href="#countdown" class="btn-primary" id="heroBtn">
+      <span class="ti ti-calendar"></span>
+      Ver Próximo Ekadasi
+    </a>
+  </div>
+</section>
+
+<!-- ══ THE PRACTICE (LIGHT) ══════════════════════════════════════════════════ -->
+<section class="sec sec-light" id="practice">
+  <div class="container">
+    <h2 class="sec-title reveal">A Prática Milenar</h2>
+    <p class="sec-sub reveal">Clique em um cartão para expandir e ler na íntegra.</p>
+    <div class="bento-overlay" id="bentoOverlay"></div>
+    <div class="bento-grid" id="bentoGrid">
+
+      <div class="bento-card bc1 reveal">
+        <button class="bento-close" aria-label="Fechar"><span class="ti ti-x"></span></button>
+        <h3>O Despertar da Saúde Integral</h3>
+        <p class="bento-teaser">Originário da antiga Índia e um dos grandes pilares da Medicina Ayurvédica, o Ekadasi é muito mais do que uma restrição alimentar…</p>
+        <div class="bento-affordance">Ler texto completo ➔</div>
+        <p class="bento-full">Originário da antiga Índia e um dos grandes pilares da Medicina Ayurvédica, o Ekadasi é muito mais do que uma restrição alimentar: é um caminho para a saúde, a cura e o profundo equilíbrio espiritual. Guiada pelos saberes dos Vedas, essa prática milenar respeita os ciclos da natureza e oferece uma pausa restauradora para o corpo e para a mente.</p>
+      </div>
+
+      <div class="bento-card bc2 reveal">
+        <button class="bento-close" aria-label="Fechar"><span class="ti ti-x"></span></button>
+        <h3>A Influência Lunar e a Purificação do Corpo</h3>
+        <p class="bento-teaser">Assim como a lua levanta as marés e limpa as águas do planeta, o dia de Ekadasi age como um purificador natural dentro de nós…</p>
+        <div class="bento-affordance">Ler texto completo ➔</div>
+        <p class="bento-full">Assim como a lua levanta as marés e limpa as águas do planeta, o dia de Ekadasi age como um purificador natural dentro de nós. Ao pausarmos o consumo de carnes, ovos, grãos, cereais, feijões e farinhas, o organismo ganha espaço para eliminar uma quantidade massiva de toxinas. O resultado transcende o físico: purifica-se o karma, equilibra-se o corpo sutil e limpa-se a aura. Durante essas horas, dar preferência a alimentos puros e naturais da terra potencializa essa limpeza profunda.</p>
+      </div>
+
+      <div class="bento-card bc3 reveal">
+        <button class="bento-close" aria-label="Fechar"><span class="ti ti-x"></span></button>
+        <h3>Para Quem é Indicado?</h3>
+        <p class="bento-teaser">Uma prática acessível a todos — especialmente para quem busca alívio para o estômago, sono reparador e equilíbrio emocional…</p>
+        <div class="bento-affordance">Ler texto completo ➔</div>
+        <p class="bento-full">O Ekadasi é uma prática acessível a todos, sendo uma ferramenta transformadora especialmente para quem busca: Alívio para problemas de estômago e intestino; Melhora na qualidade do sono, circulação e dores crônicas (como enxaquecas); Estabilidade emocional e combate à apatia ou alternância de humor; Um degrau a mais na jornada de conexão e elevação espiritual.</p>
+      </div>
+
+      <div class="bento-card bc4 reveal">
+        <button class="bento-close" aria-label="Fechar"><span class="ti ti-x"></span></button>
+        <h3>A Dinâmica da Prática</h3>
+        <p class="bento-teaser">Apesar de profunda, a prática é simples: mais de 24h de imersão, duas vezes ao mês, seguindo rigorosamente o calendário lunar…</p>
+        <div class="bento-affordance">Ler texto completo ➔</div>
+        <p class="bento-full">Apesar de profunda, a prática é simples e traz benefícios visíveis em pouco tempo. Duração: Um pouco mais de 24 horas de imersão e autocuidado. Frequência: Acontece duas vezes ao mês. O Calendário: As datas não são aleatórias; elas obedecem rigorosamente ao décimo primeiro dia após a lua nova e ao décimo primeiro dia após a lua cheia, acompanhando o calendário lunar ao longo de todo o ano.</p>
+      </div>
+
+      <div class="bento-card bc5 reveal">
+        <button class="bento-close" aria-label="Fechar"><span class="ti ti-x"></span></button>
+        <h3>A Importância da "Quebra"</h3>
+        <p class="bento-teaser">O encerramento do jejum, conhecido como "quebra", representa o instante exato em que a conjunção astral propícia à purificação se desfaz…</p>
+        <div class="bento-affordance">Ler texto completo ➔</div>
+        <p class="bento-full">O encerramento do jejum, conhecido como "quebra", é um dos pilares do Ekadasi. Ele representa o instante exato em que a conjunção astral propícia à purificação se desfaz. Para preservar e absorver todos os benefícios do ciclo, é fundamental encerrar a restrição alimentar rigorosamente no horário calculado para aquele dia específico, seguindo as orientações corretas.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FASTING LEVELS (dark) ══════════════════════════════════════════════════ -->
+<section class="sec sec-dark-alt" id="fasting">
+  <div class="container">
+    <h2 class="sec-title reveal">Os Estágios do Jejum</h2>
+    <p class="sec-sub reveal">Upavasa</p>
+    <div class="fasting-intro reveal">
+      <p>O objetivo do Ekadasi não é punir o corpo, mas sim libertar a energia vital para a elevação espiritual e a cura. Por isso, a prática respeita o momento e a capacidade de cada indivíduo, dividindo-se em diferentes níveis de entrega.</p>
+      <p>Seja qual for o seu nível, o importante é a intenção e o respeito aos limites do seu próprio corpo. Se você vai praticar o <em>Phalahari</em>, confira a sabedoria milenar sobre o que colocar no prato:</p>
+    </div>
+    <div class="levels-grid">
+      <div class="level-card reveal">
+        <div class="level-num">01</div>
+        <div class="level-name">Phalahari — Dieta Pura</div>
+        <p class="level-desc">Ideal para iniciantes, pessoas com rotinas intensas ou que buscam cura física. O jejum é feito com a exclusão total de grãos, cereais e farinhas, alimentando-se exclusivamente dos itens puros listados no <em>Padma Purana</em>.</p>
+      </div>
+      <div class="level-card reveal">
+        <div class="level-num">02</div>
+        <div class="level-name">Sajal — Apenas Água</div>
+        <p class="level-desc">Para aqueles que já adaptaram o corpo à restrição sólida. Durante as 24 horas, consome-se apenas água, aprofundando a desintoxicação dos órgãos e a limpeza do corpo sutil.</p>
+      </div>
+      <div class="level-card reveal">
+        <div class="level-num">03</div>
+        <div class="level-name">Nirjala — O Jejum Seco</div>
+        <p class="level-desc">O nível mais avançado. Praticantes experientes passam todo o período sem ingerir alimentos e sem beber nenhuma gota de água. O <em>Nirjala</em> gera um calor interno (tapas) que queima toxinas e purifica o karma de forma intensa.</p>
+      </div>
+    </div>
+    <h3 class="foods-heading reveal">Alimentos Permitidos no Phalahari</h3>
+    <div class="food-grid" id="foodGrid"></div>
+  </div>
+</section>
+
+<!-- ══ COUNTDOWN (light) ══════════════════════════════════════════════════════ -->
+<section class="sec-countdown sec-light" id="countdown">
+  <div class="container">
+    <p class="cd-label reveal">Próximo Ekadasi</p>
+    <h2 class="cd-date reveal" id="cdDateDisplay">—</h2>
+    <div class="cd-timer reveal">
+      <div class="cd-unit"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">Dias</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">Horas</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">Minutos</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">Segundos</span></div>
+    </div>
+    <div class="cd-actions reveal">
+      <a href="#" id="cdCalLink" class="btn-cal" target="_blank" rel="noopener">
+        <span class="ti ti-bell"></span>
+        Lembrar-me no Google Agenda
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CALENDAR (dark) ═══════════════════════════════════════════════════════ -->
+<section class="sec" id="calendar">
+  <div class="container">
+    <h2 class="sec-title reveal">Calendário Ekadasi 2026</h2>
+    <p class="sec-sub reveal">Datas restantes do ano. Clique no ícone para adicionar ao Google Agenda.</p>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+</section>
+
+<!-- ══ RECIPES (light) ════════════════════════════════════════════════════════ -->
+<section class="sec sec-light" id="recipes">
+  <div class="container">
+    <h2 class="sec-title reveal">Receitas da Comunidade</h2>
+    <p class="sec-sub reveal">Sabedoria compartilhada para tornar seu Ekadasi mais nutritivo e saboroso.</p>
+    <div class="recipe-grid" id="recipeGrid"></div>
+    <div class="recipe-cta reveal">
+      <button class="btn-outline" id="openModal">
+        <span class="ti ti-circle-plus"></span>
+        Compartilhe sua receita de Ekadasi
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RECIPE DETAIL MODAL ════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="recipeDetailOverlay">
+  <div class="recipe-detail-inner">
+    <button class="modal-close-btn" id="closeRecipeDetail" aria-label="Fechar"><span class="ti ti-x"></span></button>
+    <img id="rdImg" src="" alt="" class="recipe-detail-img">
+    <div class="recipe-detail-body">
+      <div class="recipe-tags" id="rdTags"></div>
+      <h2 id="rdName"></h2>
+      <p class="recipe-detail-desc" id="rdDesc"></p>
+      <div class="recipe-detail-section">
+        <h4><span class="ti ti-basket"></span> Ingredientes</h4>
+        <div class="ingr-tags" id="rdIngredients"></div>
+      </div>
+      <div class="recipe-detail-section">
+        <h4><span class="ti ti-chef-hat"></span> Modo de Preparo</h4>
+        <p id="rdPrep"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RECIPE SUBMIT MODAL ════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="recipeModal">
+  <div class="modal">
+    <button class="modal-close-btn" id="closeModal" aria-label="Fechar"><span class="ti ti-x"></span></button>
+    <h2>Sua Receita de Ekadasi</h2>
+    <p class="modal-sub">Compartilhe sabedoria com a comunidade. Use apenas ingredientes permitidos.</p>
+    <form id="recipeForm" novalidate>
+      <div class="form-group">
+        <label for="rName">Nome da Receita</label>
+        <input type="text" id="rName" placeholder="Ex: Salada de frutas com gengibre…">
+      </div>
+      <div class="form-group">
+        <label>Ingredientes</label>
+        <div style="position:relative;">
+          <div class="tag-wrap" id="tagWrap">
+            <div id="tagContainer"></div>
+            <input type="text" class="tag-field" id="tagInput" placeholder="Digite para buscar…" autocomplete="off">
+          </div>
+          <ul class="ac-list" id="acList"></ul>
+        </div>
+        <p class="form-err" id="ingredErr">Ingrediente não permitido no Ekadasi. Selecione da lista.</p>
+      </div>
+      <div class="form-group">
+        <label for="rPrep">Modo de Preparo</label>
+        <textarea id="rPrep" placeholder="Descreva o passo a passo do preparo…"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Enviar Receita</button>
+    </form>
+  </div>
+</div>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-brand">Ekadasi</div>
+    <p>Ciência Milenar Indiana &copy; 2026 &nbsp;·&nbsp; Que cada Ekadasi traga clareza, cura e elevação.</p>
+  </div>
+</footer>
+
+<script>
+// ─── Data ────────────────────────────────────────────────────────────────────
+
+const EKADASI = [
+  { label:'Junho',    m:5,  days:[11,25] },
+  { label:'Julho',    m:6,  days:[10,24] },
+  { label:'Agosto',   m:7,  days:[9,23]  },
+  { label:'Setembro', m:8,  days:[7,22]  },
+  { label:'Outubro',  m:9,  days:[6,22]  },
+  { label:'Novembro', m:10, days:[4,20]  },
+  { label:'Dezembro', m:11, days:[4,20]  },
+];
+
+// Mandatory icon mapping — all icons verified against Tabler @latest
+// Using robust, well-established icons as fallbacks where specific ones may vary
+const FOODS = [
+  { name:'Água',              icon:'ti-droplet',  sub:null },
+  { name:'Leite Fresco',      icon:'ti-milk',     sub:'não industrializado' },
+  { name:'Ghee',              icon:'ti-flame',    sub:'manteiga clarificada' },
+  { name:'Frutas Frescas',    icon:'ti-apple',    sub:null },
+  { name:'Açúcar Mascavo',    icon:'ti-candy',    sub:null },
+  { name:'Rapadura de Cana',  icon:'ti-seeding',  sub:null },
+  { name:'Pepino',            icon:'ti-carrot',   sub:null },
+  { name:'Amendoim',          icon:'ti-peanut',   sub:'exclusivamente o torrado em casa' },
+  { name:'Batata-inglesa',    icon:'ti-plant-2',  sub:null },
+  { name:'Batata-doce',       icon:'ti-heart',    sub:null },
+  { name:'Óleo de Coco',      icon:'ti-flask',    sub:'sem aditivos' },
+  { name:'Gengibre Fresco',   icon:'ti-leaf',     sub:null },
+  { name:'Cúrcuma Fresca',    icon:'ti-sun',      sub:null },
+  { name:'Pimenta-do-reino',  icon:'ti-pepper',   sub:'moída na hora' },
+  { name:'Sal de Rocha',      icon:'ti-salt',     sub:'rosa ou negro do Himalaia' },
+];
+
+const AC_NAMES = FOODS.map(f =>
+  f.name === 'Amendoim'
+    ? 'Amendoim (exclusivamente o torrado em casa)'
+    : f.name
+);
+
+const MONTH_LONG = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const WEEKDAYS   = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+const RECIPES = [
+  {
+    name:'Smoothie Dourado de Cúrcuma',
+    tags:['Bebida','Phalahari'],
+    desc:'Leite fresco, cúrcuma, gengibre e rapadura — nutre, aquece e purifica desde o primeiro gole.',
+    img:'img/Ultra-realistic_fine_art_food_photograph,_202606112150.jpeg',
+    ingredients:['Leite Fresco','Cúrcuma Fresca','Gengibre Fresco','Rapadura de Cana','Pimenta-do-reino'],
+    preparation:'Aqueça o leite fresco em fogo baixo sem deixar ferver. Adicione uma colher de chá de cúrcuma fresca ralada e meia colher de gengibre fresco ralado. Adoce com rapadura de cana a gosto. Finalize com uma pitada generosa de pimenta-do-reino moída na hora — a piperina potencializa a absorção da curcumina em até 2000%. Sirva morno em uma caneca de cerâmica.',
+  },
+  {
+    name:'Salada de Frutas com Amendoim',
+    tags:['Sobremesa','Rápido'],
+    desc:'Mix de frutas da estação com amendoim torrado em casa, toque de sal de rocha e fio de ghee.',
+    img:'img/Ultra-realistic_fine_art_food_photograph,_202606112150 (1).jpeg',
+    ingredients:['Frutas Frescas','Amendoim (exclusivamente o torrado em casa)','Sal de Rocha','Ghee','Açúcar Mascavo'],
+    preparation:'Corte as frutas frescas da estação em pedaços médios e disponha em uma tigela funda. Adicione o amendoim torrado em casa sem sal. Regue com um fio generoso de ghee derretido em temperatura ambiente. Polvilhe levemente com açúcar mascavo e uma pitada de sal de rocha genuíno para equilibrar os sabores. Misture com delicadeza e sirva imediatamente.',
+  },
+  {
+    name:'Batata-doce Assada ao Ghee',
+    tags:['Prato Principal','Reconfortante'],
+    desc:'Batata-doce assada lentamente, finalizada com ghee, pimenta-do-reino e sal himalaia rosa.',
+    img:'img/Ultra-realistic_fine_art_photograph,_8K._202606112142.jpeg',
+    ingredients:['Batata-doce','Ghee','Pimenta-do-reino','Sal de Rocha','Gengibre Fresco'],
+    preparation:'Lave bem as batatas-doces e faça furos com um garfo em toda a superfície. Leve ao forno pré-aquecido a 200°C diretamente na grelha por 45 a 60 minutos, até estarem completamente macias. Retire do forno, corte ao meio no sentido do comprimento e abra levemente. Recheie generosamente com ghee. Tempere com pimenta-do-reino moída na hora, sal de rocha e uma pitada de gengibre fresco ralado. Sirva imediatamente enquanto o ghee ainda derrete.',
+  },
+];
+
+// ─── Utils ───────────────────────────────────────────────────────────────────
+
+const pad = n => String(n).padStart(2,'0');
+
+function calUrl(y,m,d){
+  const s  = `${y}${pad(m+1)}${pad(d)}`;
+  const nd = new Date(y,m,d+1);
+  const e  = `${nd.getFullYear()}${pad(nd.getMonth()+1)}${pad(nd.getDate())}`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ekadasi&dates=${s}/${e}&details=Dia+de+jejum+milenar.+Acompanhe+a+quebra+no+Ci%C3%AAncia+Milenar+Indiana.`;
+}
+
+function findNext(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  for(const g of EKADASI){
+    for(const d of g.days){
+      const dt = new Date(2026,g.m,d); dt.setHours(0,0,0,0);
+      if(dt > today) return {dt,g,d};
+    }
+  }
+  return null;
+}
+
+// ─── Scroll Reveal ───────────────────────────────────────────────────────────
+
+const revealObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const siblings = Array.from(e.target.closest('.container,.sec-countdown,.sec')?.querySelectorAll('.reveal')||[]);
+    const idx = siblings.indexOf(e.target);
+    setTimeout(()=>e.target.classList.add('visible'), Math.min(idx*70,350));
+    revealObs.unobserve(e.target);
+  });
+},{threshold:0.08});
+
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+// ─── Food Grid ───────────────────────────────────────────────────────────────
+
+const foodGridEl = document.getElementById('foodGrid');
+FOODS.forEach(f=>{
+  const el  = document.createElement('div');
+  el.className = 'food-item reveal';
+  const sub = f.sub ? `<em>(${f.sub})</em>` : '';
+  el.innerHTML  = `<div class="food-icon"><span class="ti ${f.icon}"></span></div><span class="food-name">${f.name}${sub}</span>`;
+  foodGridEl.appendChild(el);
+  revealObs.observe(el);
+});
+
+// ─── Recipe Grid ─────────────────────────────────────────────────────────────
+
+const recipeGridEl = document.getElementById('recipeGrid');
+RECIPES.forEach(r=>{
+  const el = document.createElement('div');
+  el.className = 'recipe-card reveal';
+  el.innerHTML = `
+    <img src="${r.img}" alt="${r.name}" loading="lazy">
+    <div class="recipe-body">
+      <div class="recipe-tags">${r.tags.map(t=>`<span class="recipe-tag">${t}</span>`).join('')}</div>
+      <h3>${r.name}</h3>
+      <p>${r.desc}</p>
+      <div class="recipe-view-hint"><span class="ti ti-arrow-right"></span> Ver receita completa</div>
+    </div>`;
+  el.addEventListener('click',()=>openRecipeDetail(r));
+  recipeGridEl.appendChild(el);
+  revealObs.observe(el);
+});
+
+// ─── Countdown ───────────────────────────────────────────────────────────────
+
+const nextEkadasi = findNext();
+if(nextEkadasi){
+  const {dt,g,d} = nextEkadasi;
+  document.getElementById('cdDateDisplay').textContent = `${d} de ${MONTH_LONG[g.m]} de 2026`;
+  document.getElementById('cdCalLink').href = calUrl(2026,g.m,d);
+  function tick(){
+    const diff = dt - new Date();
+    if(diff<=0){ ['cdDays','cdHours','cdMins','cdSecs'].forEach(id=>document.getElementById(id).textContent='00'); return; }
+    const s = Math.floor(diff/1000);
+    document.getElementById('cdDays').textContent  = pad(Math.floor(s/86400));
+    document.getElementById('cdHours').textContent = pad(Math.floor((s%86400)/3600));
+    document.getElementById('cdMins').textContent  = pad(Math.floor((s%3600)/60));
+    document.getElementById('cdSecs').textContent  = pad(s%60);
+  }
+  tick(); setInterval(tick,1000);
+}
+
+// ─── Calendar ────────────────────────────────────────────────────────────────
+
+const calGridEl = document.getElementById('calGrid');
+const today0    = new Date(); today0.setHours(0,0,0,0);
+
+EKADASI.forEach(g=>{
+  const col = document.createElement('div');
+  col.className = 'cal-month reveal';
+  col.innerHTML = `<div class="cal-month-head"><h3>${g.label} 2026</h3></div><div class="cal-dates"></div>`;
+  calGridEl.appendChild(col);
+  revealObs.observe(col);
+  const datesEl = col.querySelector('.cal-dates');
+  g.days.forEach(day=>{
+    const dt   = new Date(2026,g.m,day); dt.setHours(0,0,0,0);
+    const isPast  = dt < today0;
+    const isNext  = nextEkadasi && dt.getTime()===nextEkadasi.dt.getTime();
+    const row = document.createElement('div');
+    row.className = 'cal-row'+(isPast?' is-past':'')+(isNext?' is-next':'');
+    row.innerHTML = `
+      <span class="cal-datelabel">${WEEKDAYS[dt.getDay()]}, ${day}</span>
+      <div class="cal-row-right">
+        ${isNext?'<span class="cal-badge">Próximo</span>':''}
+        <a href="${calUrl(2026,g.m,day)}" target="_blank" rel="noopener"
+           class="cal-add" title="Adicionar ao Google Agenda"
+           ${isPast?'tabindex="-1" aria-hidden="true"':''}>
+          <span class="ti ti-calendar-plus"></span>
+        </a>
+      </div>`;
+    datesEl.appendChild(row);
+  });
+});
+
+document.getElementById('heroBtn').addEventListener('click',e=>{
+  e.preventDefault();
+  document.getElementById('countdown').scrollIntoView({behavior:'smooth'});
+});
+
+// ─── Bento — View Transitions ────────────────────────────────────────────────
+
+const bentoGridEl  = document.getElementById('bentoGrid');
+const bentoOverlay = document.getElementById('bentoOverlay');
+let openCard = null;
+
+function openBento(card) {
+  if (openCard) {
+    openCard.style.viewTransitionName = '';
+    openCard.classList.remove('is-expanded');
+    bentoGridEl.classList.remove('has-expanded');
+    bentoOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+    openCard = null;
+  }
+  openCard = card;
+  card.style.viewTransitionName = 'active-bento';
+
+  const mutate = () => {
+    card.classList.add('is-expanded');
+    bentoGridEl.classList.add('has-expanded');
+    bentoOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  if (!document.startViewTransition) { mutate(); return; }
+  document.startViewTransition(mutate);
+}
+
+function closeBento(instant) {
+  if (!openCard) return;
+  const card = openCard;
+  openCard = null;
+
+  const mutate = () => {
+    card.classList.remove('is-expanded');
+    bentoGridEl.classList.remove('has-expanded');
+    bentoOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+
+  if (instant || !document.startViewTransition) {
+    mutate();
+    card.style.viewTransitionName = '';
+    return;
+  }
+
+  const transition = document.startViewTransition(mutate);
+  transition.finished.then(() => { card.style.viewTransitionName = ''; });
+}
+
+bentoGridEl.querySelectorAll('.bento-card').forEach(card => {
+  card.addEventListener('click', e => {
+    if (e.target.closest('.bento-close')) return;
+    if (card.classList.contains('is-expanded')) return;
+    openBento(card);
+  });
+  card.querySelector('.bento-close').addEventListener('click', () => closeBento(false));
+});
+bentoOverlay.addEventListener('click', () => closeBento(false));
+
+// ─── Recipe Detail Modal ──────────────────────────────────────────────────────
+
+const detailOverlay = document.getElementById('recipeDetailOverlay');
+const detailInner   = detailOverlay.querySelector('.recipe-detail-inner');
+
+function openRecipeDetail(recipe) {
+  document.getElementById('rdImg').src          = recipe.img;
+  document.getElementById('rdImg').alt          = recipe.name;
+  document.getElementById('rdName').textContent  = recipe.name;
+  document.getElementById('rdDesc').textContent  = recipe.desc;
+  document.getElementById('rdTags').innerHTML    = recipe.tags.map(t=>`<span class="recipe-tag">${t}</span>`).join('');
+  document.getElementById('rdIngredients').innerHTML = recipe.ingredients.map(i=>`<span class="ingr-tag">${i}</span>`).join('');
+  document.getElementById('rdPrep').textContent  = recipe.preparation;
+  detailOverlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeRecipeDetail() {
+  detailInner.style.transition = 'transform .2s ease, opacity .2s ease';
+  detailInner.style.transform  = 'scale(0.95) translateY(6px)';
+  detailInner.style.opacity    = '0';
+  detailOverlay.style.transition = 'opacity .22s ease';
+  detailOverlay.style.opacity    = '0';
+  setTimeout(() => {
+    detailOverlay.classList.remove('active');
+    detailOverlay.style.opacity = detailOverlay.style.transition = '';
+    detailInner.style.transform = detailInner.style.opacity = detailInner.style.transition = '';
+    document.body.style.overflow = '';
+  }, 220);
+}
+
+document.getElementById('closeRecipeDetail').addEventListener('click', closeRecipeDetail);
+detailOverlay.addEventListener('click', e => { if(e.target===detailOverlay) closeRecipeDetail(); });
+
+// ─── Recipe Submit Modal ──────────────────────────────────────────────────────
+
+const submitModal = document.getElementById('recipeModal');
+const submitInner = submitModal.querySelector('.modal');
+
+document.getElementById('openModal').addEventListener('click', () => {
+  submitModal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+});
+
+function closeSubmitModal() {
+  submitInner.style.transition = 'transform .2s ease, opacity .2s ease';
+  submitInner.style.transform  = 'scale(0.95) translateY(6px)';
+  submitInner.style.opacity    = '0';
+  submitModal.style.transition = 'opacity .22s ease';
+  submitModal.style.opacity    = '0';
+  setTimeout(() => {
+    submitModal.classList.remove('active');
+    submitModal.style.opacity = submitModal.style.transition = '';
+    submitInner.style.transform = submitInner.style.opacity = submitInner.style.transition = '';
+    document.body.style.overflow = '';
+  }, 220);
+}
+
+document.getElementById('closeModal').addEventListener('click', closeSubmitModal);
+submitModal.addEventListener('click', e => { if(e.target===submitModal) closeSubmitModal(); });
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  closeBento(false);
+  closeRecipeDetail();
+  closeSubmitModal();
+});
+
+// ─── Autocomplete Tag Input ───────────────────────────────────────────────────
+
+const tagWrap   = document.getElementById('tagWrap');
+const tagInput  = document.getElementById('tagInput');
+const acList    = document.getElementById('acList');
+const tagCont   = document.getElementById('tagContainer');
+const ingredErr = document.getElementById('ingredErr');
+let selected    = [];
+let focusIdx    = -1;
+
+tagWrap.addEventListener('click', () => tagInput.focus());
+
+tagInput.addEventListener('input', () => {
+  ingredErr.classList.remove('show');
+  const val = tagInput.value.trim().toLowerCase();
+  if (!val) { acList.classList.remove('open'); return; }
+  const matches = AC_NAMES.filter(n => n.toLowerCase().includes(val) && !selected.includes(n));
+  if (!matches.length) { acList.classList.remove('open'); return; }
+  focusIdx = -1;
+  acList.innerHTML = matches.map(m=>`<li class="ac-item" data-val="${m}">${m}</li>`).join('');
+  acList.classList.add('open');
+  acList.querySelectorAll('.ac-item').forEach(li => li.addEventListener('click', () => addTag(li.dataset.val)));
+});
+
+tagInput.addEventListener('keydown', e => {
+  const items = acList.querySelectorAll('.ac-item');
+  if (e.key === 'ArrowDown') {
+    e.preventDefault(); focusIdx = Math.min(focusIdx+1,items.length-1);
+    items.forEach((li,i)=>li.classList.toggle('focused',i===focusIdx));
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault(); focusIdx = Math.max(focusIdx-1,0);
+    items.forEach((li,i)=>li.classList.toggle('focused',i===focusIdx));
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (focusIdx>=0 && items[focusIdx]) { addTag(items[focusIdx].dataset.val); return; }
+    const raw = tagInput.value.trim();
+    if (!raw) return;
+    const exact = AC_NAMES.find(n=>n.toLowerCase()===raw.toLowerCase());
+    if (exact) { addTag(exact); }
+    else { ingredErr.classList.add('show'); tagInput.value=''; acList.classList.remove('open'); }
+  } else if (e.key === 'Backspace' && !tagInput.value && selected.length) {
+    removeTag(selected[selected.length-1]);
+  }
+});
+
+tagInput.addEventListener('blur', () => setTimeout(()=>acList.classList.remove('open'),180));
+
+function addTag(name) {
+  if (selected.includes(name)) return;
+  selected.push(name); renderTags();
+  tagInput.value=''; acList.classList.remove('open'); tagInput.focus();
+}
+function removeTag(name) { selected=selected.filter(n=>n!==name); renderTags(); }
+window._removeTag = removeTag;
+
+function renderTags() {
+  tagCont.innerHTML = selected.map(n=>`
+    <span class="tag-chip" data-name="${n.replace(/"/g,'&quot;')}">${n}
+      <button type="button" onclick="_removeTag(this.closest('.tag-chip').dataset.name)" aria-label="Remover">
+        <span class="ti ti-x"></span>
+      </button>
+    </span>`).join('');
+}
+
+// ─── Form Submit ─────────────────────────────────────────────────────────────
+
+document.getElementById('recipeForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = document.getElementById('rName').value.trim();
+  const prep = document.getElementById('rPrep').value.trim();
+  if (!name||!selected.length||!prep) { alert('Por favor, preencha todos os campos.'); return; }
+  const payload = { name, ingredients:selected, preparation:prep, submittedAt:new Date().toISOString() };
+  try {
+    await fetch('https://SEU_WEBHOOK_N8N_AQUI',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  } catch(_){ console.log('[Ekadasi] Webhook payload:', payload); }
+  closeSubmitModal();
+  document.getElementById('recipeForm').reset();
+  selected=[]; renderTags();
+  setTimeout(()=>alert(`Obrigado! A receita "${name}" foi enviada com sucesso.`),250);
+});
+</script>
+</body>
+</html>
